@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Liya ❤️</title>
+    <style>
+        /* Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0b0b;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden; 
+            transition: background 1s ease-in-out;
+        }
+
+        /* Starry Background */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 3px; height: 3px;
+            background: transparent;
+            box-shadow: 10vw 10vh #fff, 20vw 80vh #fff, 40vw 30vh #fff, 60vw 90vh #fff, 80vw 20vh #fff, 90vw 60vh #fff;
+            animation: stars 5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes stars {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        /* FLOATING HEARTS STYLE */
+        .heart-float {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 15px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #decorations {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 5;
+            animation: dropDown 1s ease-out;
+        }
+
+        @keyframes dropDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .light-cord {
+            border-top: 2px solid #555;
+            width: 100%;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .bulb {
+            width: 15px; height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px #ffd700;
+            position: relative;
+            top: -8px;
+            animation: glow 1s infinite alternate;
+        }
+
+        .bulb:nth-child(even) { background: #ff4d6d; box-shadow: 0 5px 20px #ff4d6d; animation-delay: 0.5s; }
+
+        @keyframes glow { from { opacity: 0.5; } to { opacity: 1; transform: scale(1.1); } }
+
+        .main-card {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 25px;
+            width: 85%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 77, 109, 0.5);
+            backdrop-filter: blur(5px);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff4d6d;
+            margin: 0 0 10px 0;
+            text-shadow: 0 0 10px #ff4d6d;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            color: white;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff758f;
+        }
+
+        #surprise-content {
+            display: none;
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .couple-photo {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #ff4d6d;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            animation: subtlePulse 3s infinite alternate;
+        }
+
+        @keyframes subtlePulse {
+            to { transform: scale(1.01); box-shadow: 0 0 20px rgba(255,77,109,0.4); }
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 55px;
+            border-radius: 50%;
+            z-index: 100;
+            animation: fly 6s linear forwards;
+            pointer-events: none;
+        }
+
+        .balloon::after {
+            content: ""; position: absolute; bottom: -10px; left: 50%;
+            width: 2px; height: 15px; background: rgba(255,255,255,0.7);
+        }
+
+        @keyframes fly {
+            to { transform: translateY(-120vh) rotate(10deg); }
+        }
+
+    </style>
+</head>
+<body id="bg">
+
+    <div id="decorations">
+        <div class="light-cord">
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb)</div>
+            <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+            <div class="bulb"></div><div class="bulb"></div>
+        </div>
+    </div>
+
+    <div class="main-card" id="ui">
+        <h1 id="heading">Happy Birthday, Liya!</h1>
+        <p id="sub">From the physics lab to my whole heart...</p>
+
+        <div class="btn-group" id="btns">
+            <button onclick="turnOn()">✨ Light Up Her World</button>
+            <button onclick="playSong()">🎵 Play Birthday Song</button>
+            <button onclick="releaseBalloons()">🎈 Fly Balloons (20)</button>
+            <button onclick="showLetter()">💌 Read My Promise</button>
+        </div>
+
+        <div id="surprise-content">
+            <img src="https://i.ibb.co/QhCMY89/al.jpg" class="couple-photo" alt="Liya">
+            
+            <h2 style="color: #ff4d6d; margin: 0; font-family: 'Dancing Script'; font-size: 2.2rem;">Happy 20th Birthday!</h2>
+            <p style="font-size: 0.95rem; margin-top: 15px; line-height: 1.5;">
+                Our chemistry started in a <b>Physics Lab</b>, but the way I feel for you defies every law of science.
+                <br><br>
+                Liya, <b>your eyes</b> are the one thing I fell for instantly—they hold a world I never want to leave.
+                <br><br>
+                As you turn 20, my only goal for this coming year is to become the <b>best version of myself</b> just for you.
+            </p>
+            <p style="text-align: center; color: #ff4d6d; font-weight: bold; font-size: 1.2rem; margin-top: 20px;">I love you! ❤️</p>
+        </div>
+    </div>
+
+    <audio id="song">
+        <source src="birthday_song.mp4" type="video/mp4">
+    </audio>
+
+    <script>
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-float';
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+                heart.style.fontSize = (Math.random() * 10 + 10) + "px";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 500);
+        }
+
+        window.onload = createHearts;
+
+        function turnOn() {
+            document.getElementById('bg').style.backgroundColor = "#fff0f3";
+            document.getElementById('heading').style.color = "#ff4d6d";
+            document.getElementById('sub').style.color = "#555";
+            document.querySelector('.main-card').style.background = "rgba(255,255,255,0.9)";
+            document.getElementById('decorations').style.display = "block";
+        }
+
+        function playSong() {
+            var audio = document.getElementById('song');
+            audio.volume = 1.0; 
+            audio.play().catch(function(error) {
+                alert("Make sure your song file is named 'birthday_song.mp4' and is in the same folder!");
+            });
+        }
+
+        function releaseBalloons() {
+            var colors = ['#ff4d6d', '#ff758f', '#ff85a1', '#ff0a54', '#ff5c8a'];
+            for (var i = 0; i < 20; i++) {
+                createBalloon(i, colors);
+            }
+        }
+
+        function createBalloon(index, colors) {
+            setTimeout(function() {
+                var b = document.createElement('div');
+                b.className = 'balloon';
+                b.style.left = Math.floor(Math.random() * 90) + "vw";
+                b.style.background = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 6000);
+            }, index * 200);
+        }
+
+        function showLetter() {
+            document.getElementById('btns').style.display = "none";
+            document.getElementById('sub').style.display = "none";
+            document.getElementById('surprise-content').style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
